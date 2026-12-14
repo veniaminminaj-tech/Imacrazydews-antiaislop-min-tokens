@@ -6,6 +6,7 @@ A coding skill for reliable implementations, precise step-by-step instructions, 
 
 - Start non-trivial work with a concise plan, compare viable approaches, assess risks, then implement.
 - Apply top-tier engineering discipline: reason about edge cases, architecture, security, compatibility, and verification; never pretend to have unavailable capabilities.
+- Review authorized projects for vulnerabilities and security-control bypasses; fix root causes and add regression tests.
 - Solve the actual request with the smallest complete change.
 - Inspect the project before editing; preserve existing behavior.
 - Prefer simple, maintainable code over unnecessary architecture.

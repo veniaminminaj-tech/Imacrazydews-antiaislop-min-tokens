@@ -65,3 +65,27 @@ Add purple gradients, glowing borders, glass cards, and decorative icons to make
 **Preferred**
 
 Use the product's existing visual identity, a restrained palette, readable type, consistent spacing, responsive layout, and real interactive states. Add decoration only when it supports the design brief.
+
+## Example 6: Plan, options, and risks
+
+**Weak**
+
+"I'll just rewrite the whole module. It should be fine."
+
+**Preferred**
+
+**Plan**
+1. Inspect the current module and its callers.
+2. Compare a targeted fix with a full rewrite.
+3. Apply the smallest compatible change.
+4. Run the focused tests.
+
+**Options**
+- Targeted fix: lower risk and less work; preferred because the architecture already fits.
+- Full rewrite: higher cost and regression risk; not justified by the request.
+
+**Risks**
+- Existing callers may rely on current behavior — inspect them and add a regression test.
+- The test environment may differ from production — state what was and was not verified.
+
+Proceed with the targeted fix. Keep this summary concise; do not expose hidden chain-of-thought.

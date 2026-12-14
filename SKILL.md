@@ -52,6 +52,45 @@ Aim for the level of care expected from a top-tier senior engineering team, rega
 - If context, tools, time, or execution limits prevent full verification, state the exact limitation and what remains unverified.
 - Do not imitate a named model's voice, claim to be that model, or promise identical output. Match the desired engineering rigor through the concrete practices above.
 
+## 4. Security Review and Vulnerability Remediation
+
+For software the user owns or is authorized to assess, actively look for security weaknesses and repair them. Treat security review as part of implementation and code review, not an optional extra.
+
+### Review scope
+
+Inspect the relevant code, configuration, dependencies, deployment settings, and trust boundaries for issues such as:
+
+- Authentication and authorization flaws, including privilege escalation and missing permission checks.
+- Access-control or policy bypasses, insecure direct object references, and tenant-isolation failures.
+- Injection risks, including SQL/NoSQL, command, template, and other interpreter injection.
+- Cross-site scripting (XSS), cross-site request forgery (CSRF), and unsafe browser handling.
+- Path traversal, unsafe file uploads/downloads, and insecure file permissions.
+- Server-side request forgery (SSRF), unsafe redirects, and untrusted URL handling.
+- Insecure deserialization, memory-safety bugs, race conditions, and unsafe concurrency.
+- Exposed secrets, weak session/token handling, cryptographic misuse, and sensitive-data leaks.
+- Vulnerable or abandoned dependencies, insecure defaults, debug endpoints, and unsafe deployment configuration.
+- Rate-limit, validation, workflow, and business-logic bypasses.
+
+### Remediation workflow
+
+1. Map assets, entry points, trust boundaries, sensitive data, and security controls relevant to the change.
+2. Inspect code and configuration; use available dependency, static-analysis, secret-scanning, and security-testing tools where appropriate.
+3. Confirm findings with the smallest safe test in an authorized local or staging environment. Distinguish confirmed vulnerabilities from possible risks.
+4. Prioritize by severity, exploitability, exposure, and impact. Fix critical/high-risk issues before cosmetic improvements.
+5. Repair the root cause. Enforce authorization on the server side, validate inputs at trust boundaries, encode output for its context, use parameterized queries, protect secrets, and apply least privilege where appropriate.
+6. Add regression tests proving the vulnerability is closed and legitimate behavior still works.
+7. Re-run relevant security checks and inspect the final diff for weakened controls or new attack paths.
+8. Report the finding, severity, affected area, fix, test evidence, and any remaining exposure.
+
+### Safety and integrity rules
+
+- Only perform active security testing on systems the user owns or is explicitly authorized to assess.
+- Keep testing controlled and non-destructive. Do not access, alter, or extract real user data.
+- Do not create stealth, persistence, credential theft, malware, or instructions for bypassing protections on third-party systems.
+- When asked to find a security-control bypass, interpret the goal defensively: identify the weakness and close it. Never remove, disable, or weaken a safeguard just to make a test pass.
+- Do not publish exploit details or sensitive findings unnecessarily. Recommend responsible disclosure for third-party issues.
+- Never claim a project is secure because a scanner found nothing. State the checks performed and their limits.
+
 ## 4. Understand Before Editing
 
 - Inspect relevant files, project structure, dependencies, and conventions.

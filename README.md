@@ -1,26 +1,49 @@
 # Imscrazydew Anti-Slop
 
-A practical coding skill for clean implementations, precise step-by-step instructions, and low-token responses.
+A coding skill for reliable implementations, precise step-by-step instructions, purposeful UI, and low-token communication.
 
-## What it enforces
+## Principles
 
-- Working code without unnecessary complexity.
-- No code comments unless requested.
-- No emojis unless requested.
-- No fake features or placeholder interactions.
-- Exact, ordered implementation steps.
-- Minimal explanations and token usage.
-- Restrained, purposeful UI design instead of generic AI styling.
+- Solve the actual request with the smallest complete change.
+- Inspect the project before editing; preserve existing behavior.
+- Prefer simple, maintainable code over unnecessary architecture.
+- No code comments or emojis unless requested.
+- No fake features, dead controls, placeholder integrations, or invented test results.
+- Give exact paths, commands, copy-ready code, and verification steps.
+- Keep responses short without omitting essential instructions.
+- Prioritize correctness, security, and compatibility over token savings.
+- Avoid generic AI-looking UI and decorative clutter.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `SKILL.md` | Full skill instructions |
+| `examples/response-examples.md` | Examples of the expected response style |
+| `LICENSE` | MIT license |
 
 ## Install
 
-Copy `SKILL.md` into the skills directory supported by your AI coding environment, or add its contents to the project's coding instructions.
+Use the method supported by your coding assistant:
+
+1. Download or copy `SKILL.md`.
+2. Place it in the assistant's supported skills directory, or add its contents to the project's instruction file (for example, `AGENTS.md` when supported).
+3. Start a coding task and ask the assistant to follow **Imscrazydew Anti-Slop**.
+
+Skill discovery and installation paths vary by tool. Do not assume that every assistant supports the same folder or format.
 
 ## Usage
 
-Ask your coding assistant to follow the Imscrazydew Anti-Slop skill when creating, editing, debugging, or reviewing software.
+Use it for:
+- New features and project setup.
+- Bug fixing and debugging.
+- Refactoring and code review.
+- UI implementation.
+- Build and deployment instructions.
 
-## Principles
+## Quality Standard
+
+A good result works, fits the existing project, and can be verified. A concise answer must still contain every action needed to complete the task.
 
 **Build real software, not demonstrations of software.**
 
